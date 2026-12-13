@@ -90,12 +90,17 @@ ecommerce-qa-automation/
 │   └── workflows/
 │       └── playwright.yml
 ├── docs/
-│   └── API-Test-Report.md
-├── tests/
+│   ├── API-Test-Report.md
+│   ├── Bug-Report-Template.md
+│   ├── Test-Cases.md
+│   ├── Test-Execution-Report.md
+│   └── Test-Plan.md
 ├── pages/
+├── tests/
 ├── E-commerce API Testing.postman_collection.json
 ├── package.json
 ├── package-lock.json
+├── playwright.config.ts
 └── README.md
 ```
 
