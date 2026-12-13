@@ -1,0 +1,168 @@
+{
+  "info": {
+    "_postman_id": "3bcd77b2-2616-4c4a-a376-3b9f5825f71a",
+    "name": "E-commerce API Testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56173888",
+    "_collection_link": "https://go.postman.co/collection/56173888-3bcd77b2-2616-4c4a-a376-3b9f5825f71a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get All Products",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response contains a list of products\", function () {\r",
+              "    const products = pm.response.json();\r",
+              "\r",
+              "    pm.expect(products).to.be.an(\"array\");\r",
+              "    pm.expect(products.length).to.be.greaterThan(0);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Every product has a title and price\", function () {\r",
+              "    const products = pm.response.json();\r",
+              "\r",
+              "    products.forEach(function (product) {\r",
+              "        pm.expect(product).to.have.property(\"title\");\r",
+              "        pm.expect(product).to.have.property(\"price\");\r",
+              "    });\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://fakestoreapi.com/products",
+          "protocol": "https",
+          "host": [
+            "fakestoreapi",
+            "com"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Single Product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Product ID is 1\", function () {\r",
+              "    const product = pm.response.json();\r",
+              "    pm.expect(product.id).to.eql(1);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Product has a title and price\", function () {\r",
+              "    const product = pm.response.json();\r",
+              "\r",
+              "    pm.expect(product.title).to.be.a(\"string\").and.not.empty;\r",
+              "    pm.expect(product.price).to.be.a(\"number\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://fakestoreapi.com/products/1",
+          "protocol": "https",
+          "host": [
+            "fakestoreapi",
+            "com"
+          ],
+          "path": [
+            "products",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200 or 201\", function () {\r",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Created product has the correct title\", function () {\r",
+              "    const product = pm.response.json();\r",
+              "    pm.expect(product.title).to.eql(\"QA Test Product\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Created product has the correct price\", function () {\r",
+              "    const product = pm.response.json();\r",
+              "    pm.expect(product.price).to.eql(29.99);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Created product has an ID\", function () {\r",
+              "    const product = pm.response.json();\r",
+              "    pm.expect(product).to.have.property(\"id\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"QA Test Product\",\r\n  \"price\": 29.99,\r\n  \"description\": \"Product created for API testing\",\r\n  \"image\": \"https://i.pravatar.cc\",\r\n  \"category\": \"electronics\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://fakestoreapi.com/products",
+          "protocol": "https",
+          "host": [
+            "fakestoreapi",
+            "com"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
