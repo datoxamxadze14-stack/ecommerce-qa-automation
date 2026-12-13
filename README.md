@@ -152,9 +152,9 @@ npm run test:api
 - UI application: [SauceDemo](https://www.saucedemo.com/)
 - API under test: [Fake Store API](https://fakestoreapi.com/)
 
-## GitHub Repository
+## CI/CD Pipeline
 
-[View the E-commerce QA Automation Framework](https://github.com/datoxamxadze14-stack/ecommerce-qa-automation)
+[View GitHub Actions](https://github.com/datoxamxadze14-stack/ecommerce-qa-automation/actions)
 
 ---
 
