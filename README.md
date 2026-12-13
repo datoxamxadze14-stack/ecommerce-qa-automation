@@ -2,28 +2,43 @@
 
 ## Project Overview
 
-This is a QA portfolio project focused on Manual Testing and Test Automation using Playwright and TypeScript.
+This is a QA portfolio project demonstrating Manual Testing, UI Test Automation, API Testing, and Continuous Integration.
 
-The project tests the SauceDemo e-commerce application, covering login, product sorting, shopping cart functionality, and the checkout process.
+The project tests the [SauceDemo](https://www.saucedemo.com/) e-commerce application using Playwright and TypeScript. It also includes API tests using Postman and Newman against the Fake Store API.
 
 ## Technologies
 
 - Playwright
 - TypeScript
 - Node.js
+- Postman
+- Newman
 - Git and GitHub
 - GitHub Actions
 - Visual Studio Code
 
-## Automated Test Coverage
+## UI Automated Test Coverage
 
 - Login with valid credentials
 - Login with invalid credentials
-- Add a product to the cart
+- Add a product to the shopping cart
 - Verify cart contents
 - Sort products by price (low to high)
 - Validate checkout form errors
 - Complete an order successfully
+- Cross-browser testing with Playwright
+
+## API Test Coverage
+
+The API test collection covers the following scenarios:
+
+- **Get All Products:** Verify the HTTP status and validate the returned product data.
+- **Get Single Product:** Verify the response status and the expected product details.
+- **Create Product:** Submit a POST request and validate the response data.
+
+API tests are executed with Newman using a Postman collection.
+
+**Note:** The Fake Store API is a demo service. A successful create-product response does not necessarily mean the new product is permanently stored.
 
 ## Manual Testing Results
 
@@ -37,69 +52,111 @@ The project tests the SauceDemo e-commerce application, covering login, product 
 
 ## Automated Testing Results
 
+### UI Tests
+
 | Metric | Result |
 |---|---:|
 | Test executions | 21 |
 | Passed | 21 |
 | Failed | 0 |
-| Browsers | Chromium, Firefox, WebKit |
 
-*These results represent the documented test runs for this portfolio project.*
+### API Tests
+
+| Metric | Result |
+|---|---:|
+| API requests | 3 |
+| Assertions passed | 10 |
+| Assertions failed | 0 |
+
+These results reflect the documented test runs for this portfolio project.
+
+## Continuous Integration
+
+GitHub Actions automatically runs the UI and API test suites when changes are pushed or pull requests are opened for the configured branches.
+
+The workflow includes:
+
+- Installing Node.js dependencies
+- Installing Playwright browsers
+- Running Playwright UI tests
+- Running Newman API tests
+- Uploading the Playwright HTML report as a workflow artifact
 
 ## Project Structure
 
-- `tests/` — automated test scenarios
-- `pages/` — Page Object Model classes
-- `docs/` — test plan, test cases, bug report template, and execution report
-- `.github/workflows/` — GitHub Actions CI workflow
+```text
+ecommerce-qa-automation/
+├── .github/
+│   └── workflows/
+│       └── playwright.yml
+├── docs/
+│   └── API-Test-Report.md
+├── tests/
+├── pages/
+├── E-commerce API Testing.postman_collection.json
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+The `tests/`, `pages/`, and `docs/` directories contain the UI test scenarios, Page Object Model classes, and QA documentation.
 
 ## How to Run
 
-Install dependencies:
+### 1. Install dependencies
 
 ```bash
-npm install
+npm ci
 ```
 
-Install Playwright browsers:
+### 2. Install Playwright browsers
 
 ```bash
 npx playwright install
 ```
 
-Run the tests:
+### 3. Run UI tests
 
 ```bash
-npx playwright test
+npm test
 ```
 
-Open the HTML report:
+### 4. Open the Playwright HTML report
 
 ```bash
 npx playwright show-report
+```
+
+### 5. Run API tests
+
+```bash
+npm run test:api
 ```
 
 ## QA Skills Demonstrated
 
 - Manual test case design and execution
 - Positive and negative testing
+- UI test automation with Playwright and TypeScript
 - Page Object Model (POM)
-- Playwright automation with TypeScript
+- API testing with Postman and Newman
+- HTTP methods, status codes, and response validation
+- Assertions and test result analysis
 - Cross-browser testing
-- Assertions and validation
-- Git version control
+- Git version control and GitHub
 - Continuous Integration with GitHub Actions
 - QA documentation and test reporting
 
 ## Application Under Test
 
-[SauceDemo](https://www.saucedemo.com/)
+- UI application: [SauceDemo](https://www.saucedemo.com/)
+- API under test: [Fake Store API](https://fakestoreapi.com/)
 
 ## GitHub Repository
 
-[View the project](https://github.com/datoxamxadze14-stack/ecommerce-qa-automation)
+[View the E-commerce QA Automation Framework](https://github.com/datoxamxadze14-stack/ecommerce-qa-automation)
 
 ---
 
 **Project Type:** QA Portfolio Project  
-**Focus:** Manual QA and Automation QA
+**Focus:** Manual QA, UI Automation, API Testing, and CI
